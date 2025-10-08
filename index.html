@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Rina 🎉</title>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  </head>
+<body>
+  <div class="background"></div>
+  <h1 class="fade-in">🎂 Happy Birthday Rina 🎂</h1>
+  <div class="card fade-in-delay">
+    <h2>Dear Rina 💖</h2>
+    <p>Today is your special day, and I just want to say...  
+    you deserve all the happiness, love, and joy in the world 🌸</p>
+    <a class="btn" href="surprise.html">Click this to <br>
+      Open Your Surprise 🎁</a>
+  </div>
+
+  <script>
+  // Your Firebase config
+  const firebaseConfig = {
+  apiKey: "AIzaSyDlWPATltWHaLpYk2xvz7h7B4uwgL655Mg",
+  authDomain: "web-tracking-affc7.firebaseapp.com",
+  projectId: "web-tracking-affc7",
+  storageBucket: "web-tracking-affc7.firebasestorage.app",
+  messagingSenderId: "354392701445",
+  appId: "1:354392701445:web:aecdba65fb9b843e367a6c",
+  measurementId: "G-KR052L1F8J"
+};
+
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  // Send visitor info when page loads
+  window.addEventListener("load", () => {
+    db.collection("visitors").add({
+      timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+      page: window.location.pathname,
+      userAgent: navigator.userAgent
+    })
+    .then(() => console.log("Visitor recorded!"))
+    .catch((err) => console.error("Error recording visitor:", err));
+  });
+</script>
+
+</body>
+</html>

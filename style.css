@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  overflow-x: hidden;
+  position: relative;
+  color: #fff;
+}
+
+.background {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+  background-size: 800% 800%;
+  animation: gradientBG 20s ease infinite;
+  z-index: -1;
+}
+
+@keyframes gradientBG {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+h1, h2 {
+  font-family: 'Pacifico', cursive;
+  text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
+}
+
+a.btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.5rem;
+  background: #ff4081;
+  color: #fff;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+a.btn:hover {
+  background: #e91e63;
+}
+
+/* Fade Animations */
+.fade-in { opacity: 0; animation: fadeIn 2s forwards; }
+.fade-in-delay { opacity: 0; animation: fadeIn 2s 1s forwards; }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* Card */
+.card {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  margin-top: 1.5rem;
+  max-width: 700px;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: 15px;
+  margin-top: 2rem;
+}
+.gallery img {
+  width: 100%;
+  border-radius: 15px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+.gallery img:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 0 10px 20px rgba(255,255,255,0.4);
+}
+
+/* Gift Box Animation */
+.gift-box {
+  width: 150px; height: 150px;
+  background: linear-gradient(45deg, #ff4081, #ff80ab);
+  margin: 2rem auto;
+  position: relative;
+  border-radius: 15px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff4081, 0 0 40px #ff80ab;
+  animation: float 2s infinite ease-in-out;
+}
+.gift-box::before {
+  content: '';
+  position: absolute;
+  width: 30px; height: 150px;
+  background: #fff;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.gift-box::after {
+  content: '';
+  position: absolute;
+  width: 150px; height: 30px;
+  background: #fff;
+  top: 50%;
+  transform: translateY(-50%);
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-20px);}
+}
+
+.msg { display: none; margin-top: 1.5rem; font-size: 1.5rem; }
+
+/* Letter Page */
+.letter {
+  font-size: 1.2rem;
+  color: #fff;
+  line-height: 1.8;
+  background: rgba(255,255,255,0.1);
+  padding: 2rem;
+  border-radius: 20px;
+  max-width: 700px;
+  backdrop-filter: blur(5px);
+}
+

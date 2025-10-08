@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Letter for Rina 💌</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="background"></div>
+  <h1 class="fade-in">💌 My Letter to You, Rina 💌</h1>
+  <div class="letter fade-in-delay" id="letter"></div>
+
+  <script>
+    const text = `Dear Rina,  
+
+“Happy Birthday! 🎉 Wishing you lots of happiness, love, and success today and always. Hope this year brings you everything you’ve been dreaming of. Have the most amazing day!”  
+
+Happy Birthday once again, Rina 🎉  
+
+From someone who admires you 💖  
+
+I know you don't want to see me but it's okay 😊`;
+
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("letter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+    typeWriter();
+  </script>
+</body>
+</html>

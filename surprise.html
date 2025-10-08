@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Surprise 🎁</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="background"></div>
+  <h1 class="fade-in">Click the Gift, Rina 🎁</h1>
+  <div class="gift-box" onclick="openGift()"></div>
+  <p id="msg" class="msg">✨ You are the most prettiest and amazing person in my life, Rina. ✨  
+  <br/> Ready for more? 💌</p>
+  <a id="next" class="btn" href="memories.html">Click to <br>
+    See this 📸</a>
+
+  <script>
+    function openGift(){
+      const msg = document.getElementById("msg");
+      const next = document.getElementById("next");
+      msg.style.display="block";
+      next.style.display="inline-block";
+    }
+  </script>
+</body>
+</html>
